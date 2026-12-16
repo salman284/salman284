@@ -77,7 +77,7 @@
         stroke-dashoffset: 251.33;
       }
       to {
-        stroke-dashoffset: 194.04;
+        stroke-dashoffset: 194.03;
       }
     }
   
