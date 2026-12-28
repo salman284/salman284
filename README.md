@@ -6,8 +6,8 @@
 ### 🚀 **Aspiring Web Developer | Fullstack Enthusiast | AI/ML Explorer**
 <p>
   <img src="https://komarev.com/ghpvc/?username=salman284&color=0e75b6&style=for-the-badge&label=PROFILE+VIEWS" alt="Profile Views" height="28"/>
-  <img src="./profile/followers.svg" alt="GitHub Followers" height="28"/>
-  <img src="./profile/stars.svg" alt="GitHub Stars" height="28"/>
+  <img src="https://salman284.github.io/profile/followers.svg" alt="GitHub Followers" height="28"/>
+  <img src="https://salman284.github.io/profile/stars.svg" alt="GitHub Stars" height="28"/>
 </p>
 
 <p>
@@ -79,20 +79,20 @@
 <div align="center">
 
 <a href="https://github.com/salman284">
-  <img height="180em" src="./profile/stats.svg"/>
-  <img height="180em" src="./profile/top-langs.svg"/>
+  <img height="180em" src="https://salman284.github.io/profile/stats.svg"/>
+  <img height="180em" src="https://salman284.github.io/profile/top-langs.svg"/>
 </a>
 
 <br/>
 
-![](./profile/streak.svg)<br/>
+![](https://salman284.github.io/profile/streak.svg)<br/>
 
-[![](./profile/repos-per-language.svg)](https://github.com/salman284)
-[![](./profile/most-commit-language.svg)](https://github.com/salman284)
+[![](https://salman284.github.io/profile/repos-per-language.svg)](https://github.com/salman284)
+[![](https://salman284.github.io/profile/most-commit-language.svg)](https://github.com/salman284)
 
 <br/>
 
-[![](./profile/profile-details.svg)](https://github.com/salman284)
+[![](https://salman284.github.io/profile/profile-details.svg)](https://github.com/salman284)
 
 </div>
 

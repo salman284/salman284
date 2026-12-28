@@ -1,20 +1,33 @@
 name: Generate GitHub Profile Stats
 
 on:
+  push:
+    branches:
+      - main
   schedule:
     # Run twice a day (at 00:00 and 12:00 UTC)
     - cron: "0 0,12 * * *"
   workflow_dispatch: # Allows manual trigger from GitHub Actions tab
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
+      pages: write
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+        with:
+          token: ${{ secrets.PROFILE_STATS_TOKEN }}
+          enablement: true
 
       - name: Create profile directory
         run: mkdir -p profile
@@ -124,8 +137,27 @@ jobs:
           print(f"Generated: FOLLOWERS={followers}, STARS={stars}")
           EOF
 
-      - name: Commit and push generated SVGs
-        uses: stefanzweifel/git-auto-commit-action@v5
+      - name: Stage profile assets for deployment
+        run: |
+          mkdir -p _site/profile
+          cp profile/*.svg _site/profile/
+          printf '%s\n' '<!doctype html>' '<html lang="en"><meta charset="utf-8"><title>Profile assets</title><p>Profile assets are published here.</p></html>' > _site/index.html
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          commit_message: "chore: update GitHub profile stats [skip ci]"
-          file_pattern: profile/*.svg
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
